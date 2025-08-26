@@ -1,5 +1,5 @@
 import { headers } from "next/headers"
-import { prisma } from "./prisma"
+import { prisma } from "./primsa"
 
 export async function auditLog(params: {
   userId?: string | null

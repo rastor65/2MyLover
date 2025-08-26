@@ -1,24 +1,43 @@
-// src/lib/auth.ts (NextAuth v4)
-import type { NextAuthOptions, User as NAUser, DefaultSession } from "next-auth"
+// src/lib/auth.ts
+import { NextAuthOptions, User as NAUser, Session } from "next-auth"
+import { JWT } from "next-auth/jwt"
 import Credentials from "next-auth/providers/credentials"
-import NextAuth from "next-auth"
 import Google from "next-auth/providers/google"
 import { PrismaAdapter } from "@next-auth/prisma-adapter"
 import { prisma } from "./primsa"
 import { compare } from "bcryptjs"
 import { z } from "zod"
 
+// ==== Augmentación de tipos ====
+// Extiende next-auth para que User/Session tengan id y role
 declare module "next-auth" {
   interface User {
+    id: string
+    name?: string | null
+    email?: string | null
+    image?: string | null
     role?: "viewer" | "editor" | "admin" | "superadmin"
   }
+
   interface Session {
-    user: DefaultSession["user"] & {
-      role?: "viewer" | "editor" | "admin" | "superadmin"
+    user: {
       id?: string
+      name?: string | null
+      email?: string | null
+      image?: string | null
+      role?: "viewer" | "editor" | "admin" | "superadmin"
     }
   }
 }
+
+// Extiende next-auth/jwt para tipar token
+declare module "next-auth/jwt" {
+  interface JWT {
+    id?: string
+    role?: "viewer" | "editor" | "admin" | "superadmin"
+  }
+}
+// =================================
 
 const credentialsSchema = z.object({
   email: z.string().email(),
@@ -47,7 +66,7 @@ export const authOptions: NextAuthOptions = {
           id: dbUser.id,
           name: dbUser.name ?? "",
           email: dbUser.email ?? undefined,
-          image: undefined,
+          image: null,
           role: (dbUser.role ?? "viewer") as "viewer" | "editor" | "admin" | "superadmin",
         }
       },
@@ -58,18 +77,16 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    async jwt({ token, user }) {
+    async jwt({ token, user }: { token: JWT; user?: NAUser }) {
       if (user) {
-        token.role = (user as any).role || "viewer"
-        token.id = (user as any).id
+        token.role = user.role || "viewer"
+        token.id = user.id
       }
       return token
     },
-    async session({ session, token }) {
-      if (session.user) {
-        session.user.role = token.role as "viewer" | "editor" | "admin" | "superadmin"
-        session.user.id = (token.sub as string) || (token.id as string | undefined)
-      }
+    async session({ session, token }: { session: Session; token: JWT }) {
+      session.user.role = token.role ?? "viewer"
+      session.user.id = token.id
       return session
     },
   },
