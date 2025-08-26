@@ -1,7 +1,5 @@
-// lib/prisma.ts
 import { PrismaClient } from "@prisma/client"
 
-// Utiliza PrismaClient globalmente para evitar múltiples instancias durante el desarrollo
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient }
 
 export const prisma =
