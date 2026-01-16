@@ -2,9 +2,10 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { z } from "zod"
+import { boolean, z } from "zod"
 import { useForm, type Resolver } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { CheckCheck } from "lucide-react"
 
 // ───────────────── Zod schema ─────────────────
 // Tipos coaccionados y transformados para que el output sea estable
@@ -27,6 +28,7 @@ const schema = z.object({
       (v) => v === undefined || /^https?:\/\//i.test(v) || v.startsWith("/"),
       { message: "URL inválida. Usa http(s):// o una ruta que empiece con /" }
     ),
+  destacado: z.boolean,
   categories: z.array(z.string()).default([]), // ← SIEMPRE string[]
   description: z.string().optional(),
   seoTitle: z.string().optional(),
@@ -42,6 +44,7 @@ type Initial = {
   price: string | number
   compareAt?: string | number | null
   stock: number
+  destacado: Boolean
   status: "draft" | "published" | "archived"
   description?: string | null
   image?: string | null
@@ -81,6 +84,7 @@ export default function ProductForm({
           ? Number(initial.compareAt)
           : undefined,
       stock: Number(initial.stock ?? 0),
+      destacado: initial.destacado ?? false,
       status: initial.status ?? "draft",
       description: initial.description ?? "",
       image:
@@ -192,37 +196,44 @@ export default function ProductForm({
         </div>
       </div>
 
-      <div>
-        <label className="block text-sm font-medium">Estado</label>
-        <select className="w-full border rounded px-3 py-2" {...register("status")}>
-          <option value="draft">Borrador</option>
-          <option value="published">Publicado</option>
-          <option value="archived">Archivado</option>
-        </select>
-        {errors.status && <p className="text-red-600 text-xs">{errors.status.message}</p>}
-      </div>
+      <div className="grid gap-4 md:grid-cols-3">
+        <div>
+          <label className="block text-sm font-medium">Estado</label>
+          <select className="w-full border rounded px-3 py-2" {...register("status")}>
+            <option value="draft">Borrador</option>
+            <option value="published">Publicado</option>
+            <option value="archived">Archivado</option>
+          </select>
+          {errors.status && <p className="text-red-600 text-xs">{errors.status.message}</p>}
+        </div>
 
-      {/* Categorías (ids) */}
-      <div>
-        <label className="block text-sm font-medium">Categorías</label>
-        <input
-          className="w-full border rounded px-3 py-2"
-          placeholder="IDs separadas por coma (ej: abc,def)"
-          {...register("categories", {
-            setValueAs: (v: string | string[]) =>
-              Array.isArray(v)
-                ? v
-                : String(v || "")
-                  .split(",")
-                  .map((s) => s.trim())
-                  .filter(Boolean),
-          })}
-        />
-        {errors.categories && (
-          <p className="text-red-600 text-xs">{errors.categories.message as string}</p>
-        )}
-      </div>
+        {/* Categorías (ids) */}
+        <div>
+          <label className="block text-sm font-medium">Categorías</label>
+          <input
+            className="w-full border rounded px-3 py-2"
+            placeholder="IDs separadas por coma (ej: abc,def)"
+            {...register("categories", {
+              setValueAs: (v: string | string[]) =>
+                Array.isArray(v)
+                  ? v
+                  : String(v || "")
+                    .split(",")
+                    .map((s) => s.trim())
+                    .filter(Boolean),
+            })}
+          />
+          {errors.categories && (
+            <p className="text-red-600 text-xs">{errors.categories.message as string}</p>
+          )}
+        </div>
+        
+        <div>
+          <label className="block text-sm font-medium">Destacado</label>
+          <input type="checkbox" {...register("destacado")}></input>
+        </div>
 
+      </div>
       {/* Descripción */}
       <div>
         <label className="block text-sm font-medium">Descripción</label>

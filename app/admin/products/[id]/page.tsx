@@ -29,6 +29,7 @@ export default async function EditProductPage({ params }: { params: ParamsPromis
           ? parseFloat(product.compareAt)
           : Number(product.compareAt),
     stock: Number(product.stock ?? 0),
+    destacado: true,
     status: (product.status ?? "draft") as "draft" | "published" | "archived",
     description: product.description ?? "",
     image: Array.isArray(product.images) && product.images.length ? product.images[0] : "",

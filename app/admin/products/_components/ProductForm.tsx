@@ -18,6 +18,7 @@ const productSchema = z.object({
 
   status: z.enum(["draft", "published", "archived"]),
   stock: z.coerce.number().int().nonnegative(),
+  destacado: z.boolean,
 
   images: z.array(z.string()).default([]),
   tags: z.array(z.string()).default([]),

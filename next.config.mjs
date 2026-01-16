@@ -3,7 +3,6 @@ const repo = process.env.GITHUB_REPOSITORY?.split('/')?.[1] ?? '';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',  // Esto permitirá que Next.js exporte los archivos estáticos
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "storage.googleapis.com" },

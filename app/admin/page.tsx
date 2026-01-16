@@ -8,6 +8,7 @@ type Product = {
   slug: string
   price: string | number
   stock: number
+  destacado: boolean
   status: "draft" | "published" | "archived"
   updatedAt: string
 }

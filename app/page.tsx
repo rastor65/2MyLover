@@ -80,9 +80,6 @@ export default async function HomePage() {
           </h2>
           <p className="text-xl md:text-2xl mb-8 font-light">Moda urbana minimalista en blanco y negro</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-black hover:bg-secondary text-lg px-8 py-6" asChild>
-              <Link href="/tienda">Comprar ahora</Link>
-            </Button>
             <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-black text-lg px-8 py-6 bg-transparent" asChild>
               <Link href="/tienda">Explorar catálogo</Link>
             </Button>

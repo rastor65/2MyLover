@@ -231,7 +231,7 @@ export default async function TiendaPage({
           {/* Controles */}
           <div className="flex flex-wrap gap-4 items-center">
             {/* Categoría */}
-            <form action="/tienda">
+            {/* <form action="/tienda">
               <input type="hidden" name="q" value={q} />
               <input type="hidden" name="sort" value={sortBy} />
               <input type="hidden" name="view" value={view} />
@@ -260,10 +260,10 @@ export default async function TiendaPage({
                 </SelectContent>
               </Select>
               <input name="category" defaultValue={category} hidden />
-            </form>
+            </form> */}
 
             {/* Orden */}
-            <form action="/tienda">
+            {/* <form action="/tienda">
               <input type="hidden" name="q" value={q} />
               <input type="hidden" name="category" value={category} />
               <input type="hidden" name="view" value={view} />
@@ -291,10 +291,10 @@ export default async function TiendaPage({
                 </SelectContent>
               </Select>
               <input name="sort" defaultValue={sortBy} hidden />
-            </form>
+            </form> */}
 
             {/* Vista */}
-            <div className="flex gap-2 ml-auto">
+            {/* <div className="flex gap-2 ml-auto">
               <Link href={buildQS({ view: "grid", page: 1 })}>
                 <Button
                   variant={activeClass(view === "grid", "default", "outline") as any}
@@ -313,7 +313,7 @@ export default async function TiendaPage({
                   <List className="h-4 w-4" />
                 </Button>
               </Link>
-            </div>
+            </div> */}
           </div>
         </div>
 
@@ -383,9 +383,6 @@ export default async function TiendaPage({
                     <h4 className="font-medium text-lg mb-2">{p.name}</h4>
                     <div className="flex items-center gap-2 mb-4 justify-center">
                       <span className="font-serif text-xl font-bold">{money(p.price)}</span>
-                      {original && (
-                        <span className="text-muted line-through text-sm">{money(original)}</span>
-                      )}
                     </div>
                     <Button className={view === "list" ? "w-40" : "w-full"} asChild>
                       <Link href={`/tienda/${p.slug}`}>Agregar al carrito</Link>
