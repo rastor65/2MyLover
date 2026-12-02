@@ -1,9 +1,1 @@
-{
-  "/admin/api/products/[id]/route": "app/admin/api/products/[id]/route.js",
-  "/admin/api/products/route": "app/admin/api/products/route.js",
-  "/tienda/page": "app/tienda/page.js",
-  "/page": "app/page.js",
-  "/admin/products/page": "app/admin/products/page.js",
-  "/admin/products/new/page": "app/admin/products/new/page.js",
-  "/admin/products/[id]/page": "app/admin/products/[id]/page.js"
-}
+{}
